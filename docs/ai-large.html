@@ -417,7 +417,7 @@
     .photos > .tile { flex: var(--g) 1 0; aspect-ratio: var(--ar); min-width: 0; }
   }
 
-  /* hobby & secret */
+  /* hobby */
   .tiles-up { aspect-ratio: 3 / 2; }
   .table-shot { aspect-ratio: 4 / 3; }
   .tenhou { font-size: var(--fs-l); line-height: 1.5; }
@@ -438,38 +438,37 @@
     font-weight: 900;
     line-height: 1.4;
   }
-  .secret {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 56%;
-    align-items: center;
-    padding: 0;
-  }
-  .secret-text { padding: 18px 16px 18px 20px; }
-  .secret-text p:first-child { font-family: var(--serif); font-size: 18px; }
-  .secret-text p + p {
-    margin-top: 6px;
-    font-family: var(--serif);
-    font-size: 22px;
-    line-height: 1.35;
-    color: var(--gold-2);
-  }
-  .secret .shot { align-self: stretch; }
-  .secret .shot img { height: 100%; object-fit: cover; object-position: 50% 30%; }
   @media (min-width: 768px) {
-    .secret { grid-template-columns: minmax(0, 1fr) 400px; }
-    .secret-text { padding: 32px; }
-    .secret-text p:first-child { font-size: 24px; }
-    .secret-text p + p { font-size: 36px; }
-    .secret .shot img { height: auto; }
+    .hobby {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        "tiles table"
+        "side side";
+      align-items: stretch;
+    }
+    .hobby > .tiles-up { grid-area: tiles; }
+    .hobby > .table-shot { grid-area: table; }
+    .hobby > .hobby-side {
+      grid-area: side;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+    .hobby > .tiles-up,
+    .hobby > .table-shot {
+      aspect-ratio: auto;
+      min-height: 260px;
+    }
+    .hobby .shot img { position: absolute; inset: 0; }
+    .hobby-side > .center,
+    .hobby-side > .tags {
+      display: flex;
+      align-items: center;
+    }
+    .hobby-side > .tags { justify-content: flex-start; }
   }
   @media (min-width: 1024px) {
-    .hobby-side { grid-template-rows: 1fr auto; }
-    .tenhou b { font-size: 88px; }
-    .secret { grid-template-columns: minmax(0, 1fr) 50.2%; }
-    .secret-text { padding: 32px; }
-    .secret-text p:first-child { font-size: 24px; }
-    .secret-text p + p { font-size: 34px; }
-    .secret .shot img { height: 100%; }
+    .tenhou b { font-size: 72px; }
+    .hobby > .tiles-up,
+    .hobby > .table-shot { min-height: 300px; }
   }
 
   /* person */
@@ -871,18 +870,28 @@
     .timeline li, .timeline li:first-child { padding-top: 12px; }
     .timeline .year { font-size: 28px; }
 
-    .hobby { display: flex; flex-wrap: wrap; }
-    .hobby > .tiles-up { order: 1; flex: 1.5 1 0; aspect-ratio: 3 / 2; }
-    .hobby > .table-shot { order: 2; flex: 1.333 1 0; aspect-ratio: 4 / 3; }
-    .hobby > .secret { order: 3; flex: .67 1 240px; grid-template-columns: 240px minmax(0, 1fr); }
-    .hobby > .hobby-side { order: 4; flex: 1 1 100%; display: flex; gap: var(--gap); }
+    .hobby {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        "tiles table"
+        "side side";
+      align-items: stretch;
+    }
+    .hobby > .tiles-up { grid-area: tiles; }
+    .hobby > .table-shot { grid-area: table; }
+    .hobby > .tiles-up,
+    .hobby > .table-shot {
+      min-height: 320px;
+      aspect-ratio: auto;
+    }
+    .hobby > .hobby-side {
+      grid-area: side;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    }
     .hobby .shot img { position: absolute; inset: 0; }
-    .secret .shot { position: relative; }
-    .secret-text { padding: 24px; }
-    .secret-text p:first-child { font-size: 22px; }
-    .secret-text p + p { font-size: 30px; }
-    .hobby-side > .center { flex: 1 1 auto; padding: 20px var(--pad); }
-    .hobby-side > .tags { flex: 0 0 auto; align-content: center; padding: 20px var(--pad); }
+    .hobby-side > .center { padding: 22px 28px; }
+    .hobby-side > .tags { align-content: center; padding: 22px 28px; }
     .tenhou { font-size: var(--fs-l); }
     .tenhou b { display: inline; margin-right: 12px; font-size: 56px; vertical-align: -4px; }
 
@@ -1076,15 +1085,6 @@
           <button type="button" class="tile shot table-shot d6" data-full="assets/ai/tenhou-table.jpg" data-label="天和をあがった卓と宇部光太">
             <img style="background:#14233a url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAPABQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCW+viYkulmWTYpQgnlh/jVK11hLC4Ry7yh1G5Qf1pLe4jTIkGGHQ4yPyqnJpYunkMUmSq8KR6ehrOVo6vRDpPn0T1Okm1iF5C0dxhSBxRXEPK8R2FMleDzRWnLF9R8zWlj/9k=) center/cover" src="assets/ai/tenhou-table.webp" srcset="assets/ai/tenhou-table-720.webp 720w, assets/ai/tenhou-table.webp 1024w" sizes="(min-width: 1600px) 540px, (min-width: 1280px) 30vw, (min-width: 1024px) 48vw, 100vw" width="1024" height="768" alt="宇部光太。卓の上に天和であがった牌が並んでいる" decoding="async">
           </button>
-          <div class="tile navy secret d6">
-            <div class="secret-text">
-              <p>実は私……</p>
-              <p><span class="nowrap">女装すると</span><wbr><span class="nowrap">妹に激似です</span></p>
-            </div>
-            <button type="button" class="shot" data-full="assets/ai/dress.jpg" data-label="女装した宇部光太">
-              <img style="background:#14233a url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAeABQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDppNUfBKpGo92z/KqsuozlC5mVFHdVA/nVKGSXAPktsIzk46Vg6rqdtKrBQ0jbuCO1ZSetkbxg7XehoSeIX3nEszjPBDYorBGrFMqkChc8Cips+xV4dzY1DVZrPToLZdrSOmGPpxXPQ2pup44VJG9gCQM4Hc1a1d5F1Oa2ZgyxOcHGCarCVoWDoSD0yDg4p7bHVTjek7jdTt4bS+eG3mE8a4w9FIZbaQ7miZT0O08UVSkcXs+zP//Z) center/cover" src="assets/ai/dress.webp" width="686" height="1024" alt="宇部光太" decoding="async">
-            </button>
-          </div>
         </div>
       </section>
 
